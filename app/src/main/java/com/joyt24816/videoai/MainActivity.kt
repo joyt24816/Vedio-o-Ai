@@ -72,14 +72,14 @@ fun VideoAiApp() {
                 Spacer(Modifier.width(11.dp))
                 Column {
                     Text("VEDIO AI", fontSize = 19.sp, fontWeight = FontWeight.Black, color = Ink, letterSpacing = 1.sp)
-                    Text("Creative video studio", fontSize = 11.sp, color = Muted)
+                    Text("Create videos with AI", fontSize = 11.sp, color = Muted)
                 }
                 Spacer(Modifier.weight(1f))
                 Surface(shape = CircleShape, color = Lilac) {
                     Row(Modifier.padding(horizontal = 10.dp, vertical = 7.dp), verticalAlignment = Alignment.CenterVertically) {
                         Box(Modifier.size(6.dp).clip(CircleShape).background(Purple))
                         Spacer(Modifier.width(6.dp))
-                        Text("DEMO MODE", fontSize = 9.sp, color = Purple, fontWeight = FontWeight.Bold)
+                        Text("AI STUDIO", fontSize = 9.sp, color = Purple, fontWeight = FontWeight.Bold)
                     }
                 }
             }
@@ -97,7 +97,7 @@ fun VideoAiApp() {
                                 Text("✦  AI VIDEO CREATOR", color = Color.White, fontSize = 10.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 11.dp, vertical = 7.dp))
                             }
                             Spacer(Modifier.height(14.dp))
-                            Text("Imagine it.\nBring it to life.", color = Color.White, fontSize = 27.sp, lineHeight = 32.sp, fontWeight = FontWeight.ExtraBold)
+                            Text("Your ideas.\nYour next video.", color = Color.White, fontSize = 27.sp, lineHeight = 32.sp, fontWeight = FontWeight.ExtraBold)
                             Spacer(Modifier.height(7.dp))
                             Text("Turn a simple idea into a video concept.", color = Color.White.copy(alpha = 0.82f), fontSize = 12.sp)
                             Spacer(Modifier.height(17.dp))
@@ -174,9 +174,7 @@ fun VideoAiApp() {
                         onClick = {
                             if (prompt.isBlank()) notice = "Add a video description first."
                             else {
-                                latest = DemoVideo(prompt.trim(), style, ratio, duration)
-                                notice = "Your educational demo project is ready. No real AI video was rendered."
-                                tab = 1
+                                notice = "The design is ready, but a real video-generation service still needs to be connected. No video was generated."
                             }
                         },
                         modifier = Modifier.fillMaxWidth().height(56.dp),
@@ -185,7 +183,7 @@ fun VideoAiApp() {
                     ) {
                         Icon(Icons.Default.AutoAwesome, null)
                         Spacer(Modifier.width(9.dp))
-                        Text("Create demo project", fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                        Text("Generate video", fontWeight = FontWeight.Bold, fontSize = 15.sp)
                         Spacer(Modifier.weight(1f))
                         Icon(Icons.Default.ArrowForward, null)
                     }
@@ -250,8 +248,8 @@ private fun StyleChip(label: String, icon: androidx.compose.ui.graphics.vector.I
 }
 
 @Composable
-private fun ChoiceCard(label: String, sub: String, selected: Boolean, onClick: () -> Unit) {
-    Surface(modifier = Modifier.weight(1f).clickable { onClick() }, shape = RoundedCornerShape(14.dp), color = if (selected) Lilac else Color.White, border = androidx.compose.foundation.BorderStroke(1.dp, if (selected) Purple else Border)) {
+private fun ChoiceCard(label: String, sub: String, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    Surface(modifier = modifier.clickable { onClick() }, shape = RoundedCornerShape(14.dp), color = if (selected) Lilac else Color.White, border = androidx.compose.foundation.BorderStroke(1.dp, if (selected) Purple else Border)) {
         Column(Modifier.padding(vertical = 12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Text(label, color = if (selected) Purple else Ink, fontWeight = FontWeight.Bold, fontSize = 14.sp)
             Text(sub, color = Muted, fontSize = 9.sp)
