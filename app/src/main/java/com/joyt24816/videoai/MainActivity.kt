@@ -23,7 +23,7 @@ class MainActivity : ComponentActivity() {
         webView.settings.javaScriptEnabled = true
         webView.settings.domStorageEnabled = true
         webView.settings.javaScriptCanOpenWindowsAutomatically = true
-        webView.settings.setSupportMultipleWindows(false)
+        webView.settings.setSupportMultipleWindows(false)\n        CookieManager.getInstance().setAcceptCookie(true)\n        CookieManager.getInstance().setAcceptThirdPartyCookies(webView, true)
         webView.settings.allowFileAccess = false
         webView.settings.allowContentAccess = true
         val assetLoader = WebViewAssetLoader.Builder()
