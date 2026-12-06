@@ -62,7 +62,7 @@ function idea(v){document.getElementById('prompt').value=v}
 function choose(group){document.querySelectorAll('#'+group+' .opt').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#'+group+' .opt').forEach(x=>x.classList.remove('active'));b.classList.add('active')}))}
 choose('styles');choose('ratios');choose('durations');
 function selected(id){return document.querySelector('#'+id+' .active').dataset.value}
-function dimensions(r){if(r==='9:16')return '720x1280';if(r==='1:1')return '1024x1024';return '1280x720'}
+function dimensions(r){if(r==='9:16')return {width:720,height:1280};if(r==='1:1')return {width:1024,height:1024};return {width:1280,height:720}}
 async function generate(){
  const p=document.getElementById('prompt').value.trim(),btn=document.getElementById('generate'),status=document.getElementById('status'),result=document.getElementById('result');
  if(!p){status.style.display='block';status.textContent='اكتب وصف الفيديو الأول.';return}
@@ -72,13 +72,13 @@ async function generate(){
  btn.disabled=true;btn.innerHTML='<span class="spinner"></span> جاري إنشاء الفيديو…';status.style.display='block';status.textContent='جاري تجهيز طلبك. قد تستغرق العملية عدة دقائق، اترك التطبيق مفتوحًا.';
  result.style.display='none';
  try{
-   const video=await puter.ai.txt2vid(prompt,{model:'sora-2',seconds:seconds,size:dimensions(ratio)});
+   const dims=dimensions(ratio);\n   const video=await puter.ai.txt2vid(prompt,{model:'togetherai:wan-ai/wan2.7-t2v',seconds:seconds,size:'720P',width:dims.width,height:dims.height});
    video.controls=true;video.playsInline=true;video.style.width='100%';video.style.borderRadius='13px';
    const player=document.getElementById('player');player.innerHTML='';player.appendChild(video);
    const link=document.getElementById('download');link.href=video.src||video.currentSrc;link.download='VedioAI-'+Date.now()+'.mp4';
    result.style.display='block';status.textContent='تم إنشاء الفيديو بنجاح! تقدر تشوفه وتحفظه دلوقتي.';
    result.scrollIntoView({behavior:'smooth',block:'start'});
- }catch(e){status.textContent='لم يكتمل إنشاء الفيديو: '+(e&&e.message?e.message:'حدث خطأ غير معروف')+'. جرّب مرة أخرى أو تحقق من رصيد حسابك.'}
+ }catch(e){const code=e&&e.code?(' ['+e.code+']'):'';const provider=e&&e.provider?(' - '+e.provider):'';status.textContent='فشل إنشاء الفيديو: '+(e&&e.message?e.message:String(e||'خطأ غير معروف'))+code+provider+'. راجع رصيد حساب Puter أو أعد المحاولة.';}
  finally{btn.disabled=false;btn.textContent='✦ إنشاء الفيديو'}
 }
 </script></body></html>
