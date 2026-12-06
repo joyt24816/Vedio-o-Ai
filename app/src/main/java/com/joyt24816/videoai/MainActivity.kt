@@ -156,7 +156,7 @@ fun VideoAiApp() {
                     Spacer(Modifier.height(9.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
                         listOf("16:9", "9:16", "1:1").forEach { item ->
-                            ChoiceCard(item, if (item == "16:9") "Landscape" else if (item == "9:16") "Portrait" else "Square", ratio == item) { ratio = item }
+                            ChoiceCard(item, if (item == "16:9") "Landscape" else if (item == "9:16") "Portrait" else "Square", ratio == item, Modifier.weight(1f)) { ratio = item }
                         }
                     }
 
