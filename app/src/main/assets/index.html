@@ -73,6 +73,12 @@ async function generate(){
  result.style.display='none';
  try{
    const dims=dimensions(ratio);
+   // Create a temporary Puter guest session automatically when no session exists.
+   // This avoids asking the user to register or enter credentials.
+   if (puter.auth && !puter.auth.isSignedIn()) {
+     status.textContent='جاري تجهيز جلسة ضيف مؤقتة لتشغيل خدمة الفيديو…';
+     await puter.auth.signIn({attempt_temp_user_creation:true});
+   }
    const video=await puter.ai.txt2vid(prompt,{model:'togetherai:wan-ai/wan2.7-t2v',seconds:seconds,size:'720P',width:dims.width,height:dims.height});
    video.controls=true;video.playsInline=true;video.style.width='100%';video.style.borderRadius='13px';
    const player=document.getElementById('player');player.innerHTML='';player.appendChild(video);
