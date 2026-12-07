@@ -35,7 +35,7 @@ footer{text-align:center;color:#a09bab;font-size:10px;margin-top:19px}
 <body><main class="app">
 <header class="top">
 <div class="logo"><svg viewBox="0 0 48 48" fill="none"><path d="M7 18a4 4 0 0 1 4-4h26a4 4 0 0 1 4 4v19a4 4 0 0 1-4 4H11a4 4 0 0 1-4-4V18Z" fill="white"/><path d="M7 15a4 4 0 0 1 4-4h26a4 4 0 0 1 4 4v4H7v-4Z" fill="#292044"/><path d="m14 11 6 8m5-8 6 8m5-8 6 8" stroke="#BBA9FF" stroke-width="3"/><path d="m20 23 13 7-13 7V23Z" fill="#7657E8"/></svg></div>
-<div><div class="brand">VEDIO AI</div><div class="sub">استوديو صناعة الفيديو بالذكاء الاصطناعي</div></div><button class="pill" id="authButton" onclick="login()">تسجيل الدخول</button>
+<div><div class="brand">VEDIO AI</div><div class="sub">استوديو صناعة الفيديو بالذكاء الاصطناعي</div></div><span class="pill">جاهز للإبداع</span>
 </header>
 <section class="hero"><span class="eyebrow">✦  AI VIDEO CREATOR</span><h1>فكرتك…<br>فيديو حقيقي</h1><p>اكتب وصف الفيديو وسيقوم الذكاء الاصطناعي بإنشائه لك.</p></section>
 <section class="section"><div class="heading"><span>اوصف الفيديو اللي في خيالك</span><span class="step">01</span></div>
@@ -52,9 +52,9 @@ footer{text-align:center;color:#a09bab;font-size:10px;margin-top:19px}
 <button class="opt" data-value="4">4 ثواني</button><button class="opt active" data-value="8">8 ثواني</button><button class="opt" data-value="12">12 ثانية</button></div>
 <div class="note">المدة المتاحة تعتمد على موديل التوليد المستخدم.</div></section>
 <button class="primary" id="generate" onclick="generate()">✦ إنشاء الفيديو</button>
-<div class="status" id="status"></div><div class="note" id="authStatus" style="text-align:center;margin-top:9px">حالة الحساب: جاري التحقق…</div>
+<div class="status" id="status"></div>
 <section class="result" id="result"><div class="heading">الفيديو بتاعك جاهز 🎉</div><div id="player"></div><a class="download" id="download" href="#" download="VedioAI.mp4">حفظ الفيديو على الموبايل ↓</a></section>
-<div class="cost">ملاحظة: التوليد يتم عبر Puter AI. قد يطلب منك تسجيل الدخول أو تأكيد استخدام رصيد حسابك قبل بدء الإنشاء. كل فيديو ناجح قد يستهلك رصيدًا حسب الموديل والمدة والجودة.</div>
+<div class="cost">التوليد يتم عبر خدمة ذكاء اصطناعي خارجية. قد تختلف الإتاحة والتكلفة حسب الخدمة والموديل المستخدم.</div>
 <footer>Vedio AI · Create something amazing</footer>
 </main>
 <script>
@@ -62,16 +62,11 @@ function idea(v){document.getElementById('prompt').value=v}
 function choose(group){document.querySelectorAll('#'+group+' .opt').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#'+group+' .opt').forEach(x=>x.classList.remove('active'));b.classList.add('active')}))}
 choose('styles');choose('ratios');choose('durations');
 function selected(id){return document.querySelector('#'+id+' .active').dataset.value}
-function updateAuthUI(){const b=document.getElementById('authButton'),s=document.getElementById('authStatus');if(window.puter&&puter.auth&&puter.auth.isSignedIn()){b.textContent='الحساب متصل ✓';s.textContent='أنت مسجل الدخول وجاهز لإنشاء الفيديوهات.'}else{b.textContent='تسجيل الدخول';s.textContent='سجّل الدخول مرة واحدة قبل إنشاء أول فيديو.'}}
-async function login(){const b=document.getElementById('authButton'),s=document.getElementById('status');if(!window.puter||!puter.auth){s.style.display='block';s.textContent='خدمة تسجيل الدخول لم تجهز بعد. تأكد من الإنترنت.';return}b.disabled=true;b.textContent='جاري تسجيل الدخول…';try{await puter.auth.signIn();updateAuthUI();s.style.display='block';s.textContent='تم تسجيل الدخول. تقدر تنشئ الفيديو الآن.'}catch(e){s.style.display='block';s.textContent='تعذر تسجيل الدخول: '+(e&&(e.msg||e.message)?(e.msg||e.message):String(e))}finally{b.disabled=false;updateAuthUI()}}
-window.addEventListener('load',()=>setTimeout(updateAuthUI,700));
 function dimensions(r){if(r==='9:16')return {width:720,height:1280};if(r==='1:1')return {width:1024,height:1024};return {width:1280,height:720}}
 async function generate(){
  const p=document.getElementById('prompt').value.trim(),btn=document.getElementById('generate'),status=document.getElementById('status'),result=document.getElementById('result');
  if(!p){status.style.display='block';status.textContent='اكتب وصف الفيديو الأول.';return}
- if(!window.puter||!puter.auth){status.style.display='block';status.textContent='خدمة التطبيق لم تجهز. تأكد من الإنترنت.';return}
- if(!puter.auth.isSignedIn()){status.style.display='block';status.textContent='اضغط تسجيل الدخول مرة واحدة بالأعلى، وبعدها ارجع واضغط إنشاء الفيديو.';return}
- if(!window.puter||!puter.ai||!puter.ai.txt2vid){status.style.display='block';status.textContent='تعذر تحميل خدمة توليد الفيديو. تأكد من اتصال الإنترنت ثم افتح التطبيق مرة أخرى.';return}
+ if(!window.puter||!puter.ai||!puter.ai.txt2vid){status.style.display='block';status.textContent='خدمة توليد الفيديو غير متاحة حاليًا. تأكد من اتصال الإنترنت وحاول مرة أخرى.';return}
  const style=selected('styles'),ratio=selected('ratios'),seconds=Number(selected('durations'));
  const prompt=p+'. Visual style: '+style+'. Aspect ratio: '+ratio+'. High quality, coherent motion, detailed scene.';
  btn.disabled=true;btn.innerHTML='<span class="spinner"></span> جاري إنشاء الفيديو…';status.style.display='block';status.textContent='جاري تجهيز طلبك. قد تستغرق العملية عدة دقائق، اترك التطبيق مفتوحًا.';
@@ -84,7 +79,7 @@ async function generate(){
    const link=document.getElementById('download');link.href=video.src||video.currentSrc;link.download='VedioAI-'+Date.now()+'.mp4';
    result.style.display='block';status.textContent='تم إنشاء الفيديو بنجاح! تقدر تشوفه وتحفظه دلوقتي.';
    result.scrollIntoView({behavior:'smooth',block:'start'});
- }catch(e){const code=e&&e.code?(' ['+e.code+']'):'';const provider=e&&e.provider?(' - '+e.provider):'';status.textContent='فشل إنشاء الفيديو: '+(e&&e.message?e.message:String(e||'خطأ غير معروف'))+code+provider+'. راجع رصيد حساب Puter أو أعد المحاولة.';}
+ }catch(e){const code=e&&e.code?(' ['+e.code+']'):'';const provider=e&&e.provider?(' - '+e.provider):'';status.textContent='فشل إنشاء الفيديو: '+(e&&e.message?e.message:String(e||'خطأ غير معروف'))+code+provider+'. قد تكون الخدمة غير متاحة أو تتطلب صلاحية من مزودها.';}
  finally{btn.disabled=false;btn.textContent='✦ إنشاء الفيديو'}
 }
 </script></body></html>
