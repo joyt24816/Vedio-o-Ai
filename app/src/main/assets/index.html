@@ -1,91 +1,18 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#7657e8">
 <title>Vedio AI</title>
-<script defer src="https://js.puter.com/v2/"></script>
 <style>
-:root{--p:#7657e8;--p2:#a98aff;--ink:#211d32;--muted:#888397;--bg:#f7f6fb;--line:#ebe8f2;--white:#fff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
-.app{max-width:620px;margin:auto;padding:18px 18px 34px}.top{display:flex;align-items:center;gap:11px;margin-bottom:20px}
-.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#7657e8,#ae8cff);display:grid;place-items:center;box-shadow:0 7px 18px #7657e833}
-.logo svg{width:30px;height:30px}.brand{font-weight:900;font-size:19px;letter-spacing:.6px}.sub{font-size:11px;color:var(--muted);margin-top:1px}
-.pill{margin-right:auto;background:#eee9ff;color:var(--p);border-radius:30px;padding:7px 11px;font-size:10px;font-weight:800}
-.hero{padding:22px;border-radius:25px;color:white;background:linear-gradient(130deg,#292044,#6849b8 60%,#9c79e8);box-shadow:0 12px 28px #7657e82b}
-.eyebrow{font-size:10px;font-weight:800;letter-spacing:1px;background:#ffffff25;display:inline-block;border-radius:30px;padding:7px 11px}
-.hero h1{font-size:29px;line-height:1.25;margin:15px 0 7px;font-weight:900}.hero p{font-size:12px;color:#ffffffd9;margin:0}
-.section{margin-top:22px}.heading{display:flex;align-items:center;justify-content:space-between;font-size:17px;font-weight:850;margin-bottom:10px}
-.step{font-size:10px;color:var(--p);font-weight:900;letter-spacing:.7px}
-textarea{width:100%;min-height:122px;resize:vertical;border:1px solid var(--line);border-radius:17px;background:white;padding:14px;font:14px/1.7 inherit;outline:none;color:var(--ink)}
-textarea:focus{border-color:var(--p);box-shadow:0 0 0 3px #7657e817}
-.hints{display:flex;gap:7px;overflow:auto;padding:2px 0}.hint{border:1px solid var(--line);background:#fff;color:#5d586d;border-radius:30px;padding:8px 11px;white-space:nowrap;font-size:11px}
-.options{display:flex;gap:8px}.opt{flex:1;border:1px solid var(--line);border-radius:14px;background:#fff;color:#575267;padding:12px 7px;font-size:12px;font-weight:700}
-.opt.active{border-color:var(--p);background:#eee9ff;color:var(--p);box-shadow:inset 0 0 0 1px var(--p)}
-.note{font-size:10px;color:var(--muted);margin-top:8px;line-height:1.6}
-.primary{width:100%;margin-top:24px;border:0;border-radius:17px;padding:17px;color:white;font-size:15px;font-weight:900;background:linear-gradient(110deg,#7657e8,#9b78f3);box-shadow:0 9px 20px #7657e83d}
-.primary:disabled{opacity:.65}.status{display:none;margin-top:13px;padding:12px 14px;border-radius:13px;background:#eee9ff;color:#5541a4;font-size:12px;line-height:1.6}
-.result{display:none;margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:13px}
-.result video{width:100%;border-radius:13px;background:#181522;max-height:420px}
-.download{display:block;text-align:center;margin-top:12px;padding:13px;border-radius:13px;background:#211d32;color:white;text-decoration:none;font-size:13px;font-weight:800}
-.cost{margin-top:13px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:12px;color:#777184;font-size:10px;line-height:1.7}
-.spinner{display:inline-block;width:14px;height:14px;border:2px solid #ffffff66;border-top-color:white;border-radius:50%;vertical-align:-2px;margin-left:8px;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-footer{text-align:center;color:#a09bab;font-size:10px;margin-top:19px}
-</style></head>
-<body><main class="app">
-<header class="top">
-<div class="logo"><svg viewBox="0 0 48 48" fill="none"><path d="M7 18a4 4 0 0 1 4-4h26a4 4 0 0 1 4 4v19a4 4 0 0 1-4 4H11a4 4 0 0 1-4-4V18Z" fill="white"/><path d="M7 15a4 4 0 0 1 4-4h26a4 4 0 0 1 4 4v4H7v-4Z" fill="#292044"/><path d="m14 11 6 8m5-8 6 8m5-8 6 8" stroke="#BBA9FF" stroke-width="3"/><path d="m20 23 13 7-13 7V23Z" fill="#7657E8"/></svg></div>
-<div><div class="brand">VEDIO AI</div><div class="sub">استوديو صناعة الفيديو بالذكاء الاصطناعي</div></div><span class="pill">جاهز للإبداع</span>
-</header>
-<section class="hero"><span class="eyebrow">✦  AI VIDEO CREATOR</span><h1>فكرتك…<br>فيديو حقيقي</h1><p>اكتب وصف الفيديو وسيقوم الذكاء الاصطناعي بإنشائه لك.</p></section>
-<section class="section"><div class="heading"><span>اوصف الفيديو اللي في خيالك</span><span class="step">01</span></div>
-<textarea id="prompt" placeholder="مثال: سيارة رياضية سوداء تسير بسرعة في شوارع طوكيو ليلاً، أضواء نيون ومشهد سينمائي واقعي..."></textarea>
-<div class="note">جرّب فكرة جاهزة:</div><div class="hints">
-<button class="hint" onclick="idea('A cinematic drone shot over a futuristic city at sunset')">مدينة مستقبلية 🌆</button>
-<button class="hint" onclick="idea('A tiny astronaut walking on Mars, cinematic realistic scene')">رائد فضاء 🚀</button>
-<button class="hint" onclick="idea('A giant ocean wave crashing in slow motion at golden hour')">موجة المحيط 🌊</button></div></section>
-<section class="section"><div class="heading"><span>اختار الستايل</span><span class="step">02</span></div><div class="options" id="styles">
-<button class="opt active" data-value="Cinematic">سينمائي</button><button class="opt" data-value="Anime">أنمي</button><button class="opt" data-value="Realistic">واقعي</button></div></section>
-<section class="section"><div class="heading"><span>مقاس الفيديو</span><span class="step">03</span></div><div class="options" id="ratios">
-<button class="opt active" data-value="16:9">16:9<br>عرضي</button><button class="opt" data-value="9:16">9:16<br>طولي</button><button class="opt" data-value="1:1">1:1<br>مربع</button></div></section>
-<section class="section"><div class="heading"><span>مدة الفيديو</span><span class="step">04</span></div><div class="options" id="durations">
-<button class="opt" data-value="4">4 ثواني</button><button class="opt active" data-value="8">8 ثواني</button><button class="opt" data-value="12">12 ثانية</button></div>
-<div class="note">المدة المتاحة تعتمد على موديل التوليد المستخدم.</div></section>
-<button class="primary" id="generate" onclick="generate()">✦ إنشاء الفيديو</button>
-<div class="status" id="status"></div>
-<section class="result" id="result"><div class="heading">الفيديو بتاعك جاهز 🎉</div><div id="player"></div><a class="download" id="download" href="#" download="VedioAI.mp4">حفظ الفيديو على الموبايل ↓</a></section>
-<div class="cost">التوليد يتم عبر خدمة ذكاء اصطناعي خارجية. قد تختلف الإتاحة والتكلفة حسب الخدمة والموديل المستخدم.</div>
-<footer>Vedio AI · Create something amazing</footer>
-</main>
-<script>
-function idea(v){document.getElementById('prompt').value=v}
-function choose(group){document.querySelectorAll('#'+group+' .opt').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#'+group+' .opt').forEach(x=>x.classList.remove('active'));b.classList.add('active')}))}
-choose('styles');choose('ratios');choose('durations');
-function selected(id){return document.querySelector('#'+id+' .active').dataset.value}
-function dimensions(r){if(r==='9:16')return {width:720,height:1280};if(r==='1:1')return {width:1024,height:1024};return {width:1280,height:720}}
-async function generate(){
- const p=document.getElementById('prompt').value.trim(),btn=document.getElementById('generate'),status=document.getElementById('status'),result=document.getElementById('result');
- if(!p){status.style.display='block';status.textContent='اكتب وصف الفيديو الأول.';return}
- if(!window.puter||!puter.ai||!puter.ai.txt2vid){status.style.display='block';status.textContent='خدمة توليد الفيديو غير متاحة حاليًا. تأكد من اتصال الإنترنت وحاول مرة أخرى.';return}
- const style=selected('styles'),ratio=selected('ratios'),seconds=Number(selected('durations'));
- const prompt=p+'. Visual style: '+style+'. Aspect ratio: '+ratio+'. High quality, coherent motion, detailed scene.';
- btn.disabled=true;btn.innerHTML='<span class="spinner"></span> جاري إنشاء الفيديو…';status.style.display='block';status.textContent='جاري تجهيز طلبك. قد تستغرق العملية عدة دقائق، اترك التطبيق مفتوحًا.';
- result.style.display='none';
- try{
-   const dims=dimensions(ratio);
-   // Create a temporary Puter guest session automatically when no session exists.
-   // This avoids asking the user to register or enter credentials.
-   if (puter.auth && !puter.auth.isSignedIn()) {
-     status.textContent='جاري تجهيز جلسة ضيف مؤقتة لتشغيل خدمة الفيديو…';
-     await puter.auth.signIn({attempt_temp_user_creation:true});
-   }
-   const video=await puter.ai.txt2vid(prompt,{model:'togetherai:wan-ai/wan2.7-t2v',seconds:seconds,size:'720P',width:dims.width,height:dims.height});
-   video.controls=true;video.playsInline=true;video.style.width='100%';video.style.borderRadius='13px';
-   const player=document.getElementById('player');player.innerHTML='';player.appendChild(video);
-   const link=document.getElementById('download');link.href=video.src||video.currentSrc;link.download='VedioAI-'+Date.now()+'.mp4';
-   result.style.display='block';status.textContent='تم إنشاء الفيديو بنجاح! تقدر تشوفه وتحفظه دلوقتي.';
-   result.scrollIntoView({behavior:'smooth',block:'start'});
- }catch(e){const code=e&&e.code?(' ['+e.code+']'):'';const provider=e&&e.provider?(' - '+e.provider):'';status.textContent='فشل إنشاء الفيديو: '+(e&&e.message?e.message:String(e||'خطأ غير معروف'))+code+provider+'. قد تكون الخدمة غير متاحة أو تتطلب صلاحية من مزودها.';}
- finally{btn.disabled=false;btn.textContent='✦ إنشاء الفيديو'}
-}
-</script></body></html>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#f7f6fb;color:#211d32;font-family:system-ui,sans-serif}.card{width:min(100%,440px);padding:28px;border-radius:24px;background:white;box-shadow:0 12px 40px #211d3212;text-align:center}.logo{width:64px;height:64px;margin:0 auto 18px;border-radius:20px;background:linear-gradient(145deg,#7657e8,#ae8cff);display:grid;place-items:center;color:white;font-size:30px;font-weight:900}.button{display:block;margin-top:22px;padding:16px;border-radius:15px;background:#7657e8;color:white;text-decoration:none;font-weight:800}.note{font-size:13px;line-height:1.8;color:#777184}
+</style>
+</head>
+<body><main class="card">
+<div class="logo">▶</div>
+<h1>Vedio AI</h1>
+<p>تم نقل إنشاء الفيديو إلى المولّد الرسمي الذي يتيح تجربة مجانية بدون إنشاء حساب.</p>
+<p class="note">المتاح مجانًا حاليًا: فيديوهان خلال 24 ساعة، مدة كل فيديو 6 ثوانٍ بدقة 480p. قد يتوقف التوليد مؤقتًا عند ضغط الخدمة.</p>
+<a class="button" href="https://hiapi.ai/en/tools/free-ai-video-generator">فتح مولّد الفيديو</a>
+</main></body></html>
